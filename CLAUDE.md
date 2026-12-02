@@ -272,6 +272,13 @@ content to silence a warning.
 - Never print, commit, or upload credentials.
 - `data/captures/`, `data/recordings/`, `data/feedback/` (the screenshots a
   user sends as feedback), `dist/`, `.live-state/`, and `.env` are ignored.
+- Create nothing in the folder that holds this repository (`..`): no git
+  worktrees, temporary folders, caches, asset stores or build outputs.
+  Content there has no visible owner and piles up. Everything this project
+  owns lives inside it: worktrees in `.claude/worktrees/`, assets in the
+  ignored `public/` and `assets/` directories, temporary files in the
+  session's scratch folder. A session removes the worktrees and temporary
+  folders it made before it ends.
 - Plans describe intended work. Trackers record changing state, newest entry
   first. Implementation and style documents contain only durable facts.
 
