@@ -1,4 +1,4 @@
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import react from '@vitejs/plugin-react';
 import { CLIENT_DIR, REPO_ROOT, commandNameOf, directoryOf } from './presentations.js';
 import { notesWriter } from './notesWriter.js';
@@ -13,6 +13,28 @@ function presentationTitle(presentation) {
     name: 'presentation-title',
     transformIndexHtml: (html) => html.replace('%PRESENTATION_TITLE%', escapeHtml(presentation.manifest.title ?? presentation.id)),
   };
+}
+
+/**
+ * Where Vite keeps the dependency bundle of `presentation`:
+ * `node_modules/.vite/<id>` of the checkout, or `<PRESENTATION_CACHE_DIR>/<id>`
+ * when that variable is set (a relative path is taken from the working
+ * directory).
+ *
+ * The variable is for a checkout inside a folder that a sync client watches
+ * (Dropbox, OneDrive). The client opens each new file to upload it, the
+ * rename that finishes Vite's bundle then fails with EBUSY, and the page
+ * stays blank. Two checkouts must not share one directory: both would write
+ * `<id>` for a presentation they both have.
+ *
+ * @param {{ id: string }} presentation
+ * @param {Record<string, string | undefined>} [env] the environment to read
+ */
+export function cacheDirOf(presentation, env = process.env) {
+  const root = env.PRESENTATION_CACHE_DIR
+    ? resolve(env.PRESENTATION_CACHE_DIR)
+    : join(REPO_ROOT, 'node_modules/.vite');
+  return join(root, presentation.id);
 }
 
 /**
@@ -59,7 +81,7 @@ export function createViteConfig({ presentation, base, live, outDir, server = {}
     root: CLIENT_DIR,
     base,
     publicDir: join(presentation.dir, 'public'),
-    cacheDir: join(REPO_ROOT, 'node_modules/.vite', presentation.id),
+    cacheDir: cacheDirOf(presentation),
     plugins: [react(), presentationTitle(presentation), notesWriter(presentation)],
     resolve: {
       alias: {
