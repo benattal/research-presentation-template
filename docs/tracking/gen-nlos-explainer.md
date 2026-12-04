@@ -66,6 +66,10 @@ slide rules are in [slide style](../style/slides.md) and
 - "Can you try to host the presentation from the dropbox folder? it should
   be able to run now", then "Seeing a white screen"
 
+- "Yes that's fine", in answer to: "Should the framework let the cache
+  location be set from the environment, so `npm run dev` works from a
+  synced folder? It is a small change on `main`."
+
 2026-11-20 (Victor):
 
 - "lets push"
@@ -810,6 +814,40 @@ verified runtime and quantitative sources before adding numbers.
 
 None open. Resolved: "my presentations bucket" is the R2 bucket
 `presentations` (the user, 2026-11-18).
+
+## 2026-12-04 17:00 — `PRESENTATION_CACHE_DIR` landed; the Dropbox checkout served by `npm run dev`
+
+User direction (2026-12-04): "Yes that's fine", to letting the framework
+take its cache directory from the environment (the question left open in
+the entry below).
+
+- Done, on `main` (93dc407): `cacheDirOf` in `core/tooling/viteConfig.js`
+  reads `PRESENTATION_CACHE_DIR`; without the variable nothing changes.
+  [Environments](../environments/index.md) has a section on a checkout in
+  a synced folder (the cache, packages that are for one operating system,
+  Dropbox's 260-character limit on Windows). Tests: `npm test` 111 of
+  111 with the new `tests/viteConfig.test.mjs`, `npm run check`,
+  `npm run test:ui` 50 of 50, a build of the tutorial, and the tutorial
+  served with the variable set (cache in the named directory, none in
+  `node_modules`, no error in the browser).
+- Merged: `main` into `gen-nlos-explainer` (ff47fd2) and `guest-lecture`
+  (bf7db35), both pushed. The merge also brought 43c165b from `main`
+  (worktrees and temporary files stay inside the repository), which
+  changes the agent files and no deck. `vision-workshop` is not merged,
+  as before.
+- Done, the Dropbox checkout: fast-forwarded, and served by plain
+  `npm run dev -- gen-nlos-explainer --port 5174` with
+  `PRESENTATION_CACHE_DIR` set to
+  `%LOCALAPPDATA%\presentations-cache\tcig-transient-nvs` (PID 1824, this
+  machine only). A headless browser walked the 23 slides: first load 6.7 s,
+  no console error, 46 media files requested, one aborted preload
+  (`slides/single-image/reference-photo.png`, as in the earlier run; not
+  looked into).
+- For a person running it there: set the variable in the shell first; it
+  is not saved anywhere by this work.
+- Open: the missing summary picture; the `deps_temp_21eb2d13` folder left
+  in that checkout's `node_modules/.vite`.
+- Next: unchanged.
 
 ## 2026-12-04 16:25 — served from the Dropbox checkout; two causes found and one left open
 
