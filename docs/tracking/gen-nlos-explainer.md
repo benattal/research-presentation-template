@@ -50,6 +50,9 @@ slide rules are in [slide style](../style/slides.md) and
   So that someone else has access to the assets that were referenced when
   creating the presentation?"
 
+- "Can you export my chat history to explainer references as well? In a
+  text file", then "All the prompts that I wrote"
+
 2026-11-20 (Victor):
 
 - "lets push"
@@ -794,6 +797,34 @@ verified runtime and quantitative sources before adding numbers.
 
 None open. Resolved: "my presentations bucket" is the R2 bucket
 `presentations` (the user, 2026-11-18).
+
+## 2026-12-04 15:50 — the user's prompts exported to the same folder
+
+User direction (2026-12-04): "Can you export my chat history to explainer
+references as well? In a text file", then "All the prompts that I wrote".
+
+- Done: `explainer-references/prompts.txt` in the group's Dropbox folder
+  (42 KB, plain text): the 185 prompts the user typed in the three session
+  transcripts kept on this machine, word for word, in order, with local
+  times; a header says what is and is not in it. The folder's README has a
+  row for it.
+- Read as: all three sessions, not only the one about the explainer. The
+  first (2026-11-17 and 18, 38 prompts) is about the guest lecture deck,
+  the second (2026-11-18 and 19, 113) is the explainer, the third
+  (2026-11-21 to 2026-12-04, 34) is the framework. To confirm with the
+  user: whether the first and third belong in a folder about the
+  explainer.
+- Counted as a prompt: a typed message, a message queued while a task ran,
+  and the condition given to `/goal`. Left out: the agent's replies, tool
+  output, notifications, messages between sessions, and the prompts an
+  agent wrote for the headless trial sessions. The two images attached to
+  prompts are marked, not exported.
+- Checked before copying: the whole file read; no credential in it. It does
+  name the folder on this machine where the rclone configuration is kept
+  (a path, not its contents), and one collaborator by first name.
+- Not available: sessions before 2026-11-17, and prompts typed on other
+  machines.
+- Next: unchanged.
 
 ## 2026-12-04 15:30 — the reference material copied to the project's Dropbox folder
 
