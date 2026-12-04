@@ -44,6 +44,12 @@ Every direction of the user for this work, quoted, newest first. General
 slide rules are in [slide style](../style/slides.md) and
 [slide review](../style/slide-review.md).
 
+2026-12-04:
+
+- "Can you put the assets in data/gen-nlos in the project dropbox folder?
+  So that someone else has access to the assets that were referenced when
+  creating the presentation?"
+
 2026-11-20 (Victor):
 
 - "lets push"
@@ -788,6 +794,37 @@ verified runtime and quantitative sources before adding numbers.
 
 None open. Resolved: "my presentations bucket" is the R2 bucket
 `presentations` (the user, 2026-11-18).
+
+## 2026-12-04 15:30 — the reference material copied to the project's Dropbox folder
+
+User direction (2026-12-04): "Can you put the assets in data/gen-nlos in
+the project dropbox folder? So that someone else has access to the assets
+that were referenced when creating the presentation?"
+
+- Done: a new folder `explainer-references/` at the top of the group's
+  Dropbox folder `tcig-transient-nvs` (beside `figures/`), with six files
+  copied from `data/gen-nlos/` and a short README that says what each is
+  and how it was used: the two reference decks
+  (`video_presentation_invprop.pptx`, `video_presentation_mlif.pptx`),
+  the earlier supplementary video
+  (`supp-video-2539-final-compressed.mp4`), and the paper of 2026-11-18
+  (`gen-nlos-main.pdf`, `gen-nlos-supp.pdf`,
+  `gen-nlos-main-and-supp.pdf`). 272 MB. Each copy has the checksum of its
+  source; nothing in Dropbox was overwritten or moved.
+- Read as: the material that was read to plan the deck, which is what
+  "referenced when creating the presentation" names. Left out, to keep the
+  shared folder small (the direction of 2026-11-18 quoted above, "try not
+  to put too much extra stuff in the dropbox folder", was about another
+  upload, and is followed here by choice, not as a rule):
+  - `standalone.html`, the supplemental website: a newer copy is already
+    in Dropbox, `figures/website/standalone.html`;
+  - `recordings/2026-11-19-first-draft/` (137 MB: two review recordings of
+    the first draft, their audio and logs) and `script/` (five drafts of
+    the script and voiceover): made by this work, not read for it.
+- Not changed: `data/gen-nlos/` on this machine, the deck, its README. The
+  deck's README could point to the new folder; that is the deck owner's
+  edit to make.
+- Next: unchanged.
 
 ## 2026-11-21 19:30 — on the Windows machine: one picture missing; the touch changes merged
 
