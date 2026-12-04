@@ -60,7 +60,11 @@ slide rules are in [slide style](../style/slides.md) and
   folder there is up to date", and "You can also put the previous
   "explainer asssets" folder under here? Under data/gen-nlos"
 
-- "I don't see the assets uploaded"
+- "I don't see the assets uploaded", then "You have not uploaded
+  presentations\gen-nlos-explainer\assets"
+
+- "Can you try to host the presentation from the dropbox folder? it should
+  be able to run now", then "Seeing a white screen"
 
 2026-11-20 (Victor):
 
@@ -806,6 +810,65 @@ verified runtime and quantitative sources before adding numbers.
 
 None open. Resolved: "my presentations bucket" is the R2 bucket
 `presentations` (the user, 2026-11-18).
+
+## 2026-12-04 16:25 — served from the Dropbox checkout; two causes found and one left open
+
+User directions (2026-12-04): "You have not uploaded
+presentations\gen-nlos-explainer\assets"; "Can you try to host the
+presentation from the dropbox folder? it should be able to run now"; "Seeing
+a white screen".
+
+Serving. The explainer is served from the Dropbox checkout at
+http://localhost:5174/ (PID 29076, this machine only). A headless browser
+walked all 23 slides: no console error, no failed request but one aborted
+preload, 46 media files requested, frames read at slides 1, 12, 21, 23. It
+took three steps to get there:
+
+- `npm run dev` failed: "Cannot find native binding". The checkout's
+  `node_modules` was installed on macOS. Added, beside the macOS builds
+  and removing nothing: `@rolldown/binding-win32-x64-msvc` 1.2.19 and
+  `lightningcss-win32-x64-msvc` 1.33.0, copied from this checkout's
+  `node_modules` at the versions the lockfile names.
+- `npm run dev` then started and showed a white page. Cause, from the
+  server's log: `EBUSY: resource busy or locked, rename ...
+  node_modules\.vite\gen-nlos-explainer\deps_temp_...`. Vite keeps its
+  dependency cache in `node_modules/.vite` (`createViteConfig`), Dropbox
+  opens each new file there to sync it, and the optimizer's last rename
+  fails, so the page gets no scripts.
+- Served instead through a script in the session's scratchpad that is
+  `scripts/dev.mjs` with `cacheDir` set to a folder outside Dropbox. This
+  is how it runs now; it is not a fix. Open, for the user to decide: let
+  the framework take its cache directory from the environment (a change
+  on `main`), or do not run a checkout from a synced folder. Until then
+  `npm run dev` in that folder fails on a machine where Dropbox is
+  syncing.
+- Side effects in the shared folder: the failed start replaced the
+  explainer's cache there (`node_modules/.vite/gen-nlos-explainer/`; it
+  rebuilds itself) and left a `deps_temp_21eb2d13` folder that could not
+  be removed while Dropbox held it.
+
+Upload. Dropbox on Windows does not sync a path of 260 characters or more
+(`LongPathsEnabled` is 0 here). Verified by a control: of the 562 files
+copied to `assets/`, the 340 with a synced marker have paths of 160 to
+259 characters and the 222 without have 260 to 283, with no exception
+either way.
+
+- The 222 (292 MB): room-scene meshes (178) and textures (38) and six
+  files under `g1/real/*/views/rows/`, all in
+  `assets/sources/nlos-comparison/`. Needed to rebuild the NLOS
+  comparison media, not to show the deck.
+- Done: packed from this checkout into
+  `assets/sources/nlos-comparison-long-paths.zip` (161 MB, 222 entries,
+  extracted once and compared by checksum) with a note beside it that
+  says how to extract it; the 222 copies that could not sync removed from
+  the Dropbox checkout. `assets/` there: 342 files, 448 MB, longest path
+  259.
+- More removed than meant: the cleanup of emptied folders also removed
+  about ninety folders under `sources/nlos-comparison/` that were already
+  empty in this checkout. No file was involved.
+- Not verified: that Dropbox finished uploading the zip.
+
+Next: unchanged.
 
 ## 2026-12-04 16:00 — the explainer's `assets/` copied to the Dropbox checkout as well
 
