@@ -51,7 +51,8 @@ slide rules are in [slide style](../style/slides.md) and
   creating the presentation?"
 
 - "Can you export my chat history to explainer references as well? In a
-  text file", then "All the prompts that I wrote"
+  text file", then "All the prompts that I wrote", then "Can you just make
+  it the prompts for gen nlos explainer?"
 
 2026-11-20 (Victor):
 
@@ -797,6 +798,24 @@ verified runtime and quantitative sources before adding numbers.
 
 None open. Resolved: "my presentations bucket" is the R2 bucket
 `presentations` (the user, 2026-11-18).
+
+## 2026-12-04 16:05 — the exported prompts cut down to the explainer's session
+
+User direction (2026-12-04): "Can you just make it the prompts for gen
+nlos explainer?"
+
+- Done: `explainer-references/prompts.txt` now holds only the session in
+  which the explainer was planned, drafted, and reviewed (2026-11-18 21:21
+  to 2026-11-19 18:38): 113 prompts, 24 KB, with a header that says so.
+  The folder's README row is changed to match. This answers the question
+  left open in the entry below.
+- Read as: that whole session, including its prompts about the framework
+  and the branches, since they were part of that work. Left out: the few
+  later prompts that touch the explainer (the room video that did not
+  load on the tablet, 2026-11-21; the two copies into Dropbox today).
+- With the other sessions gone, the file no longer names the rclone
+  configuration folder or a collaborator.
+- Next: unchanged.
 
 ## 2026-12-04 15:50 — the user's prompts exported to the same folder
 
