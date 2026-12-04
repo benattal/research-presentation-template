@@ -60,6 +60,8 @@ slide rules are in [slide style](../style/slides.md) and
   folder there is up to date", and "You can also put the previous
   "explainer asssets" folder under here? Under data/gen-nlos"
 
+- "I don't see the assets uploaded"
+
 2026-11-20 (Victor):
 
 - "lets push"
@@ -804,6 +806,25 @@ verified runtime and quantitative sources before adding numbers.
 
 None open. Resolved: "my presentations bucket" is the R2 bucket
 `presentations` (the user, 2026-11-18).
+
+## 2026-12-04 16:00 — the explainer's `assets/` copied to the Dropbox checkout as well
+
+User direction (2026-12-04): "I don't see the assets uploaded".
+
+- Checked: the 83 files of `public/` and the 8 of `data/gen-nlos/` are
+  in the Dropbox checkout on this machine, and each carries the
+  `com.dropbox.attrs` stream that the files Dropbox had already synced
+  carry. That is evidence they were uploaded, not proof: Dropbox's own
+  status was not read.
+- Read as: the user looked for a folder named `assets`, which the entry
+  below chose not to copy. Hypothesis, not confirmed.
+- Done: the explainer's `assets/` copied from this checkout to
+  `presentations/gen-nlos-explainer/assets/` there (562 files, 578 MB,
+  checksums equal; `build/`, `narration/`, `parked/`, `sources/`). Git
+  there ignores it, as it does `public/`. This reverses the "not done, by
+  choice" of the entry below for the explainer; the lecture's media are
+  still not copied.
+- Next: unchanged.
 
 ## 2026-12-04 15:55 — the checkout in Dropbox: updated, media added, the references moved into it
 
