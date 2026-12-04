@@ -54,6 +54,12 @@ slide rules are in [slide style](../style/slides.md) and
   text file", then "All the prompts that I wrote", then "Can you just make
   it the prompts for gen nlos explainer?"
 
+- "Can you also make sure the research-presentation-template folder in the
+  "video" subfolder of tcig-transient-nvs contains the assets needed to
+  run it?", "Also make sure that that research-presentation-template
+  folder there is up to date", and "You can also put the previous
+  "explainer asssets" folder under here? Under data/gen-nlos"
+
 2026-11-20 (Victor):
 
 - "lets push"
@@ -799,7 +805,59 @@ verified runtime and quantitative sources before adding numbers.
 None open. Resolved: "my presentations bucket" is the R2 bucket
 `presentations` (the user, 2026-11-18).
 
-## 2026-12-04 16:05 — the exported prompts cut down to the explainer's session
+## 2026-12-04 15:55 — the checkout in Dropbox: updated, media added, the references moved into it
+
+User directions (2026-12-04): "Can you also make sure the
+research-presentation-template folder in the "video" subfolder of
+tcig-transient-nvs contains the assets needed to run it?", "Also make sure
+that that research-presentation-template folder there is up to date", and
+"You can also put the previous "explainer asssets" folder under here? Under
+data/gen-nlos".
+
+The folder is `tcig-transient-nvs/video/research-presentation-template` in
+the group's Dropbox: a checkout of this branch made on a Mac (its
+`node_modules` holds the macOS builds), which began to arrive on this
+machine at 15:41 today. It was left alone until its file count held still
+for ninety seconds and its `HEAD` resolved.
+
+- Found: clean, on `gen-nlos-explainer` at 7fc3a0e (2026-11-20), 34
+  commits behind the remote, with no `public/` or `assets/` in either
+  presentation.
+- Done, up to date: fetched from GitHub and fast-forwarded to the remote's
+  head. No merge was needed. Run with `core.autocrlf=false` and
+  `core.filemode=false` so the files keep their LF endings and no mode
+  changes appear on the Mac. The dependencies did not change in those 34
+  commits, so its `node_modules` stays valid there.
+- Done, media: the explainer's `public/` copied from this checkout (83
+  files, 63 MB, checksums equal), after a pull from the bucket here
+  (`ASSETS_REMOTE=tcig:`; 50 files, 84 MB, all under `assets/`).
+  `node scripts/check.mjs` on the explainer in the Dropbox checkout
+  reports the same single error as here: `public/slides/summary/
+  robot-outlook-busy-room.png` is missing. It is not in the bucket, not
+  in the group's Dropbox folder, and not on this machine.
+- Done, references: `explainer-references/` moved, as one rename, to
+  `data/gen-nlos/` inside that checkout (eight files, checksums equal
+  before and after); its README's paths are rewritten for the new place.
+  `/data/gen-nlos/` is added to that checkout's `.git/info/exclude`, as
+  it is here, so the paper and decks cannot be committed by a
+  `git add -A`.
+- Not done, by choice: the explainer's `assets/` (about 580 MB: sources
+  for the media scripts, narration audio, parked media) and the lecture's
+  `public/` and `assets/`. The deck is shown from `public/` alone.
+  `npm install` was not run there: on Windows it would replace the macOS
+  builds that the Mac needs. A Windows user of that folder needs their
+  own `npm install`, and a checkout shared through Dropbox by two
+  operating systems cannot have both.
+- Not verified: the deck was not served from the Dropbox checkout (its
+  dependencies are for macOS). The check script ran from this checkout
+  against that presentation directory.
+- Seen, not acted on: `main` has a commit that this branch does not
+  (43c165b, 2026-12-02, "Agent files: everything the project owns lives
+  inside the repository").
+- Open: the missing picture, as before.
+- Next: unchanged.
+
+## 2026-12-04 15:37 — the exported prompts cut down to the explainer's session
 
 User direction (2026-12-04): "Can you just make it the prompts for gen
 nlos explainer?"
@@ -817,7 +875,7 @@ nlos explainer?"
   configuration folder or a collaborator.
 - Next: unchanged.
 
-## 2026-12-04 15:50 — the user's prompts exported to the same folder
+## 2026-12-04 15:36 — the user's prompts exported to the same folder
 
 User direction (2026-12-04): "Can you export my chat history to explainer
 references as well? In a text file", then "All the prompts that I wrote".
