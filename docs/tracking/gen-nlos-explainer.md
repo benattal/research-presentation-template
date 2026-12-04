@@ -815,7 +815,7 @@ verified runtime and quantitative sources before adding numbers.
 None open. Resolved: "my presentations bucket" is the R2 bucket
 `presentations` (the user, 2026-11-18).
 
-## 2026-12-04 17:00 — `PRESENTATION_CACHE_DIR` landed; the Dropbox checkout served by `npm run dev`
+## 2026-12-04 16:27 — `PRESENTATION_CACHE_DIR` landed; the Dropbox checkout served by `npm run dev`
 
 User direction (2026-12-04): "Yes that's fine", to letting the framework
 take its cache directory from the environment (the question left open in
@@ -849,7 +849,7 @@ the entry below).
   in that checkout's `node_modules/.vite`.
 - Next: unchanged.
 
-## 2026-12-04 16:25 — served from the Dropbox checkout; two causes found and one left open
+## 2026-12-04 16:15 — served from the Dropbox checkout; two causes found and one left open
 
 User directions (2026-12-04): "You have not uploaded
 presentations\gen-nlos-explainer\assets"; "Can you try to host the
